@@ -78,6 +78,7 @@ CONTROL_PLANE_MACHINE_CONFIG_PATHS = (
     Path("./controlplane-2.yaml"),
     Path("./controlplane-3.yaml"),
 )
+CONTROL_PLANE_COUNT = os.environ.get("CONTROL_PLANE_COUNT") or str(len(CONTROL_PLANE_MACHINE_CONFIG_PATHS))
 
 WORKER_CPU = os.environ.get("WORKER_CPU") or "4"
 WORKER_MEM = os.environ.get("WORKER_MEM") or "8192"
@@ -87,6 +88,10 @@ WORKER_MACHINE_CONFIG_PATHS = (
     Path("./worker-2.yaml"),
     Path("./worker-3.yaml"),
 )
+WORKER_COUNT = os.environ.get("WORKER_COUNT") or str(len(WORKER_MACHINE_CONFIG_PATHS))
+
+VM_FOLDER_NAME = os.environ.get("VM_FOLDER_NAME") or "Kubernetes"
+VM_FOLDER = os.environ.get("VM_FOLDER")
 
 
 def github_headers() -> dict[str, str]:
@@ -235,9 +240,78 @@ def encoded_machine_config(path: Path) -> str:
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def replace(role: str, node_number: int) -> None:
-    """Destroy and recreate one control-plane or worker node."""
-    version = talos_version()
+def parse_node_count(name: str, raw_value: str, maximum: int, *, minimum: int = 0) -> int:
+    """Validate a configured node count against available machine config paths."""
+    try:
+        count = int(raw_value)
+    except ValueError as error:
+        raise DeploymentError(f"{name} must be an integer between {minimum} and {maximum}") from error
+    if not minimum <= count <= maximum:
+        raise DeploymentError(f"{name} must be between {minimum} and {maximum}")
+    return count
+
+
+@lru_cache(maxsize=1)
+def datacenter_name() -> str:
+    """Return the configured or discovered vSphere datacenter name."""
+    configured = os.environ.get("GOVC_DATACENTER")
+    if configured:
+        return configured.strip("/")
+    completed = subprocess.run(
+        ("govc", "ls", "/"),
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+    if completed.returncode == 0:
+        datacenters = [line.strip().strip("/") for line in completed.stdout.splitlines() if line.strip()]
+        if len(datacenters) == 1:
+            return datacenters[0]
+    return "Datacenter"
+
+
+def target_vm_folder() -> str:
+    """Return the target VM folder path in vSphere."""
+    if VM_FOLDER:
+        return VM_FOLDER.rstrip("/")
+    return f"/{datacenter_name()}/vm/{VM_FOLDER_NAME.strip('/')}"
+
+
+def vm_folder_exists(folder: str) -> bool:
+    """Return whether a vSphere VM folder exists."""
+    normalized = folder.rstrip("/")
+    parent, _, name = normalized.rpartition("/")
+    if not parent or not name:
+        return False
+    completed = subprocess.run(
+        ("govc", "find", parent, "-maxdepth", "1", "-type", "f", "-name", name),
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+    if completed.returncode != 0:
+        return False
+    return any(line.strip().rstrip("/") == normalized for line in completed.stdout.splitlines())
+
+
+def vm_exists(vm_name: str) -> bool:
+    """Return whether a VM with the given name already exists."""
+    completed = subprocess.run(
+        ("govc", "find", "-type", "m", "-name", vm_name),
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+    if completed.returncode != 0:
+        return False
+    return any(line.strip().rsplit("/", 1)[-1] == vm_name for line in completed.stdout.splitlines())
+
+
+def deploy_node(role: str, node_number: int, version: str) -> None:
+    """Deploy and power on one control-plane or worker node."""
     is_control_plane = role == "cp"
     role_name = "control plane" if is_control_plane else "worker"
     vm_role = "cp" if is_control_plane else "worker"
@@ -253,10 +327,6 @@ def replace(role: str, node_number: int) -> None:
         memory = WORKER_MEM
         disk = WORKER_DISK
         config_path = WORKER_MACHINE_CONFIG_PATHS[node_number - 1]
-
-    print(f"\ndestroying {role_name} node: {vm_name}", flush=True)
-    # A missing VM is expected when creating a node for the first time.
-    run_govc("vm.destroy", vm_name, check=False)
 
     print(f"\nlaunching {role_name} node: {vm_name}\n", flush=True)
     machine_config = encoded_machine_config(config_path)
@@ -306,12 +376,68 @@ def replace(role: str, node_number: int) -> None:
         )
 
     run_govc("vm.power", "-on", vm_name)
-    run_govc(
-        "object.mv",
-        f"/Datacenter/vm/{vm_name}",
-        "/Datacenter/vm/Kubernetes",
+    folder = target_vm_folder()
+    if vm_folder_exists(folder):
+        datacenter = folder.strip("/").split("/", 1)[0]
+        run_govc(
+            "object.mv",
+            f"/{datacenter}/vm/{vm_name}",
+            folder,
+        )
+        run_govc("ls", folder)
+
+
+def create() -> None:
+    """Create all control-plane and worker nodes for the cluster."""
+    cp_count = parse_node_count(
+        "CONTROL_PLANE_COUNT",
+        CONTROL_PLANE_COUNT,
+        len(CONTROL_PLANE_MACHINE_CONFIG_PATHS),
+        minimum=1,
     )
-    run_govc("ls", "/Datacenter/vm/Kubernetes")
+    worker_count = parse_node_count(
+        "WORKER_COUNT",
+        WORKER_COUNT,
+        len(WORKER_MACHINE_CONFIG_PATHS),
+        minimum=0,
+    )
+
+    required_paths = [
+        *CONTROL_PLANE_MACHINE_CONFIG_PATHS[:cp_count],
+        *WORKER_MACHINE_CONFIG_PATHS[:worker_count],
+    ]
+    for path in required_paths:
+        if not path.is_file():
+            raise FileNotFoundError(2, "No such file or directory", str(path))
+
+    version = talos_version()
+    for node_number in range(1, cp_count + 1):
+        vm_name = f"{CLUSTER_NAME}-cp-{node_number}"
+        if vm_exists(vm_name):
+            print(f"\ncontrol plane node already exists, skipping: {vm_name}", flush=True)
+            continue
+        deploy_node("cp", node_number, version)
+    for node_number in range(1, worker_count + 1):
+        vm_name = f"{CLUSTER_NAME}-worker-{node_number}"
+        if vm_exists(vm_name):
+            print(f"\nworker node already exists, skipping: {vm_name}", flush=True)
+            continue
+        deploy_node("worker", node_number, version)
+
+
+def replace(role: str, node_number: int) -> None:
+    """Destroy and recreate one control-plane or worker node."""
+    version = talos_version()
+    is_control_plane = role == "cp"
+    role_name = "control plane" if is_control_plane else "worker"
+    vm_role = "cp" if is_control_plane else "worker"
+    vm_name = f"{CLUSTER_NAME}-{vm_role}-{node_number}"
+
+    print(f"\ndestroying {role_name} node: {vm_name}", flush=True)
+    # A missing VM is expected when creating a node for the first time.
+    run_govc("vm.destroy", vm_name, check=False)
+
+    deploy_node(role, node_number, version)
 
 
 def delete_ova() -> None:
@@ -351,6 +477,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("upload_ova", help="create and populate the OVA library")
     subparsers.add_parser("update_ova", help="replace the OVA library if it already exists")
     subparsers.add_parser("delete_ova", help="delete the OVA library")
+    subparsers.add_parser("create", help="create all control-plane and worker VMs")
 
     replace_parser = subparsers.add_parser("replace", help="replace one VM")
     replace_parser.add_argument("role", choices=("cp", "worker"))
@@ -368,6 +495,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             update_ova()
         elif args.command == "delete_ova":
             delete_ova()
+        elif args.command == "create":
+            create()
         else:
             replace(args.role, args.node_number)
     except DeploymentError as error:
