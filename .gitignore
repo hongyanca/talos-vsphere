@@ -11,6 +11,12 @@ Thumbs.db
 .env
 talosconfig
 kubeconfig
+controlplane.yaml
+controlplane-*.yaml
+!controlplane-*-example.yaml
+worker.yaml
+worker-*.yaml
+!worker-*-example.yaml
 
 # Log files
 *.log

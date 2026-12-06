@@ -4,10 +4,10 @@ persist: true
 # Provides machine specific configuration options.
 machine:
   type: worker # Defines the role of the machine within the cluster.
-  token: 6j4guo.63699ssf93lvxk6l # The `token` is used by a machine to join the PKI of the cluster.
+  token: <REDACTED> # The `token` is used by a machine to join the PKI of the cluster.
   # The root certificate authority of the PKI.
   ca:
-    crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJQakNCOGFBREFnRUNBaEFNSTVnd1ZadGVacWxhQmhLVWszbWZNQVVHQXl0bGNEQVFNUTR3REFZRFZRUUsKRXdWMFlXeHZjekFlRncweU5UQTJNVFF5TURJeE1UaGFGdzB6TlRBMk1USXlNREl4TVRoYU1CQXhEakFNQmdOVgpCQW9UQlhSaGJHOXpNQ293QlFZREsyVndBeUVBOWNvenkwZkNueGdOeWJkVzRUNk92Mnd1OE5GY013V0R2WEdICi84N2ZXbytqWVRCZk1BNEdBMVVkRHdFQi93UUVBd0lDaERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFRWUkKS3dZQkJRVUhBd0l3RHdZRFZSMFRBUUgvQkFVd0F3RUIvekFkQmdOVkhRNEVGZ1FVbytoN0hWRUJkTlhhR2I5VwpTR1BvZ2tyREc0MHdCUVlESzJWd0EwRUFQdWxuNnkyRHhvNzlmQjMwazJYSm41cDI3ZEFwNEI3RVBZNjBVdGNLCmZLd1VBK0g3bituUTRVSGo0bE9TVU9CTW9pbmVvUUptOXJSYTErTE9TV3JJQmc9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+    crt: <REDACTED>
     key: ""
   # Extra certificate subject alternative names for the machine's certificate.
   certSANs: []
@@ -70,11 +70,11 @@ machine:
     #         - fdc7::/16
   # Provides machine specific network configuration options.
   network:
-    hostname: worker-2
+    hostname: worker-1
     interfaces:
       - interface: eth0
         addresses:
-          - 10.1.1.22/16
+          - 10.1.1.21/16
         routes:
           - network: 0.0.0.0/0
             gateway: 10.1.0.1
@@ -413,8 +413,8 @@ machine:
   #     exampleTaint: exampleTaintValue:NoSchedule
 # Provides cluster specific configuration options.
 cluster:
-  id: sw0pvnvm2KkLCaXmbdmcAtdOPMKeEy3AzWYxR02xWOc= # Globally unique identifier for this cluster (base64 encoded random 32 bytes).
-  secret: K3QVEvgvO+hWeWfArS3EPULMYqTnC6zKF+aqawPI5pw= # Shared secret of cluster (base64 encoded random 32 bytes).
+  id: <REDACTED> # Globally unique identifier for this cluster (base64 encoded random 32 bytes).
+  secret: <REDACTED> # Shared secret of cluster (base64 encoded random 32 bytes).
   # Provides control plane specific configuration options.
   controlPlane:
     endpoint: https://10.1.1.10:6443 # Endpoint is the canonical controlplane endpoint, which can be an IP address or a DNS hostname.
@@ -437,10 +437,10 @@ cluster:
     #     # URLs containing manifests to apply for the CNI.
     #     urls:
     #         - https://docs.projectcalico.org/archive/v3.20/manifests/canal.yaml
-  token: odw4iw.214twd9pevkpdzh0 # The [bootstrap token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) used to join the cluster.
+  token: <REDACTED> # The [bootstrap token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) used to join the cluster.
   # The base64 encoded root certificate authority used by Kubernetes.
   ca:
-    crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJpakNDQVMrZ0F3SUJBZ0lRTjdReDRubDV3aG56UnZqTXl3ZktpVEFLQmdncWhrak9QUVFEQWpBVk1STXcKRVFZRFZRUUtFd3ByZFdKbGNtNWxkR1Z6TUI0WERUSTFNRFl4TkRJd01qRXhPRm9YRFRNMU1EWXhNakl3TWpFeApPRm93RlRFVE1CRUdBMVVFQ2hNS2EzVmlaWEp1WlhSbGN6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VICkEwSUFCQk00UXNpN3NtRlI2a1puQmhudkY3dWJiWU9VN0wxc25PQlQwSFdRSGYySDI0NEF4VjNwS3B3dXAxeHcKQTI1WnFYMlpXSC9DM2IwTU05NmRYZkVGaVV5allUQmZNQTRHQTFVZER3RUIvd1FFQXdJQ2hEQWRCZ05WSFNVRQpGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFCkZnUVUvcEZINnFOYzZad0MzV0YxandMN0ozMnIwejR3Q2dZSUtvWkl6ajBFQXdJRFNRQXdSZ0loQUxXbUZlSk8KTXBXSzh3cWJIVExqWXo3c1E3Z1JheDM0QmQzTmNsT0FyQlpxQWlFQWhzOWdFZlBQUVpkNDl6Wk12anF1ZE4reAp6TkQyRjV1ZzkvUlVUM1ZrbHM4PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+    crt: <REDACTED>
     key: ""
   # Configures cluster member discovery.
   discovery:

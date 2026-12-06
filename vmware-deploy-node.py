@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import base64
 from functools import lru_cache
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -208,9 +209,24 @@ def ova_path(version: str) -> str:
     )
 
 
+def installer_image(version: str) -> str:
+    """Return an overridden installer image or the Image Factory metal-installer image."""
+    return os.environ.get("INSTALLER_IMAGE") or (
+        f"factory.talos.dev/metal-installer/{TALOS_FACTORY_SCHEMATIC}:{version}"
+    )
+
+
 def run_govc(*args: str, check: bool = True) -> int:
     """Run govc, returning its exit status."""
     completed = subprocess.run(("govc", *args), check=False)
+    if check and completed.returncode != 0:
+        raise SystemExit(completed.returncode or 1)
+    return completed.returncode
+
+
+def run_talosctl(*args: str, check: bool = True) -> int:
+    """Run talosctl, returning its exit status."""
+    completed = subprocess.run(("talosctl", *args), check=False)
     if check and completed.returncode != 0:
         raise SystemExit(completed.returncode or 1)
     return completed.returncode
@@ -470,8 +486,100 @@ def update_ova() -> None:
     upload_ova()
 
 
+def node_ip_from_config(path: Path) -> str:
+    """Extract the first static IP address from a Talos machine configuration."""
+    if not path.is_file():
+        raise FileNotFoundError(2, "No such file or directory", str(path))
+
+    in_addresses = False
+    addresses_indent = -1
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        if in_addresses:
+            if indent <= addresses_indent and not stripped.startswith("-"):
+                in_addresses = False
+            else:
+                match = re.match(r"^-\s*(?:address:\s*)?(?P<cidr>\S+/\d+)\b", stripped)
+                if match:
+                    try:
+                        return str(ipaddress.ip_interface(match.group("cidr")).ip)
+                    except ValueError:
+                        pass
+        if re.match(r"^addresses:\s*(?:#.*)?$", stripped):
+            in_addresses = True
+            addresses_indent = indent
+
+    raise DeploymentError(f"could not find a static IP address in {path}")
+
+
+def resolve_upgrade_node(target: Sequence[str]) -> str:
+    """Resolve an upgrade target specified as an IP/hostname or '<cp|worker> <node_number>'."""
+    usage = "Usage: upgrade <ip> or upgrade <cp|worker> <1|2|3>"
+    if len(target) == 1:
+        if target[0] in ("cp", "worker"):
+            raise DeploymentError(usage)
+        return target[0]
+    if len(target) == 2:
+        role, raw_number = target
+        if role not in ("cp", "worker"):
+            raise DeploymentError(usage)
+        paths = CONTROL_PLANE_MACHINE_CONFIG_PATHS if role == "cp" else WORKER_MACHINE_CONFIG_PATHS
+        node_number = parse_node_count("node_number", raw_number, len(paths), minimum=1)
+        return node_ip_from_config(paths[node_number - 1])
+    raise DeploymentError(usage)
+
+
+def current_node_version(node: str) -> str:
+    """Return the current Talos version running on the target node."""
+    completed = subprocess.run(
+        ("talosctl", "version", "--nodes", node, "--short"),
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    if completed.returncode != 0:
+        detail = completed.stderr.strip() or completed.stdout.strip()
+        message = f"could not retrieve current Talos version for node {node}"
+        if detail:
+            message = f"{message}: {detail}"
+        raise DeploymentError(message)
+
+    in_server = False
+    for raw_line in completed.stdout.splitlines():
+        stripped = raw_line.strip()
+        if stripped == "Server:":
+            in_server = True
+            continue
+        if in_server:
+            match = re.match(r"^Tag:\s*(v\d+\.\d+\.\d+)\b", stripped)
+            if match:
+                return match.group(1)
+
+    raise DeploymentError(f"could not determine current Talos version for node {node}")
+
+
+def upgrade(target: Sequence[str]) -> None:
+    """Upgrade a Talos node to the latest (or configured) Talos release."""
+    node = resolve_upgrade_node(target)
+    version = talos_version()
+    current = current_node_version(node)
+    if current == version:
+        print(
+            f"Talos node {node} is already running {current} (latest: {version}); nothing to upgrade",
+            flush=True,
+        )
+        return
+    image = installer_image(version)
+    print(f"Upgrading Talos node {node} from {current} to {version}: {image}", flush=True)
+    run_talosctl("upgrade", "--nodes", node, "--image", image)
+
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Deploy or replace Talos nodes on VMware using govc.")
+    parser = argparse.ArgumentParser(description="Deploy, replace, or upgrade Talos nodes on VMware.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     subparsers.add_parser("upload_ova", help="create and populate the OVA library")
@@ -482,6 +590,14 @@ def build_parser() -> argparse.ArgumentParser:
     replace_parser = subparsers.add_parser("replace", help="replace one VM")
     replace_parser.add_argument("role", choices=("cp", "worker"))
     replace_parser.add_argument("node_number", type=int, choices=(1, 2, 3))
+
+    upgrade_parser = subparsers.add_parser("upgrade", help="upgrade one Talos node via talosctl")
+    upgrade_parser.add_argument(
+        "target",
+        nargs="+",
+        metavar="TARGET",
+        help="node IP/hostname, or '<cp|worker> <1|2|3>'",
+    )
     return parser
 
 
@@ -497,6 +613,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             delete_ova()
         elif args.command == "create":
             create()
+        elif args.command == "upgrade":
+            upgrade(args.target)
         else:
             replace(args.role, args.node_number)
     except DeploymentError as error:
