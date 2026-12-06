@@ -12,7 +12,7 @@ node:
   driver:
     extraEnv:
       - name: ISCSIADM_HOST_STRATEGY
-        value: nsenter
+        value: chroot
       - name: ISCSIADM_HOST_PATH
         value: /usr/local/sbin/iscsiadm
     iscsiDirHostPath: /var/iscsi

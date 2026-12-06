@@ -17,8 +17,8 @@ Goals:
 
 Involved components:
 
-- A Kubernetes cluster running Talos Linux (Talos version **1.14.4**, Kubernetes version **1.37.1**)
-- A TrueNAS appliance (version **25.10.7** - Goldeye)
+- A Kubernetes cluster running Talos Linux (Talos version **1.14.7**, Kubernetes version **1.37.1**)
+- A TrueNAS appliance (version **25.10.8** - Goldeye)
 
 ---
 
@@ -508,9 +508,10 @@ With this secret created, we can now create a `iscsi_democratic_csi_helm.yml` fi
 
 Again a few notes:
 
-- The `extraEnv` settings as well as `iscsiDirHostPath` and `iscsiDirHostPathType` are required for Talos only, they not be required for other Kubernetes distributions
+- The `extraEnv` settings as well as `iscsiDirHostPath` and `iscsiDirHostPathType` are required for Talos only, they may not be required for other Kubernetes distributions
+- For **Talos v1.14+** (fresh clusters), `SecurityProfileConfig` enables `workloadIsolation: true` by default, isolating the container plane inside `sandboxd`'s PID namespace so `nsenter` cannot see the host `ext-iscsid` process. Set `ISCSIADM_HOST_STRATEGY` to `chroot` in `iscsi_democratic_csi_helm.yml` (instead of `nsenter`) so `iscsiadm` communicates with `ext-iscsid` via `chroot /host` over `hostNetwork: true` without disabling workload isolation
 - Depending on the Talos iSCSI extension version, the `iscsiDirHostPath` is different:
-  - For version `v0.2.0` (current as of Talos 1.13.3) it is `/var/iscsi`
+  - For version `v0.2.0` (current as of Talos 1.13.3 / 1.14.x) it is `/var/iscsi`
   - For previous versions it is `/usr/local/etc/iscsi`
 - You can of course choose a different file system type if desired
 
@@ -651,6 +652,32 @@ The incident was resolved by updating the live Secrets to HTTPS/443, applying th
 Keep the local manifests aligned with the live Secrets. During this incident, the local NFS manifest used an IP address while the live Secret used a hostname; applying the entire local manifest would also have changed the host.
 
 Do not delete a PVC to resolve this timeout. These storage classes use reclaim policy `Delete`, so deleting a PVC normally also deletes its backing storage. Deleting a pod preserves its PVC and data.
+
+### iSCSI mount fails with `failed to find iscsid pid for nsenter` on Talos v1.14+
+
+On new clusters created with Talos v1.14+, `talosctl gen config` includes `SecurityProfileConfig` with `workloadIsolation: true` by default. This runs `containerd`, `kubelet`, and all pods (even `hostPID: true` pods) inside `sandboxd`'s PID namespace, hiding the host `ext-iscsid` process from `pgrep`. As a result, `ISCSIADM_HOST_STRATEGY: nsenter` fails during `MountVolume.MountDevice`:
+
+```text
+MountVolume.MountDevice failed for volume "pvc-..." : rpc error: code = Internal desc = {"code":1,"stdout":"","stderr":"failed to find iscsid pid for nsenter\n","timeout":false}
+```
+
+Fix by switching `ISCSIADM_HOST_STRATEGY` from `nsenter` to `chroot` in `iscsi_democratic_csi_helm.yml` and upgrading the Helm release:
+
+```yaml
+node:
+  driver:
+    extraEnv:
+      - name: ISCSIADM_HOST_STRATEGY
+        value: chroot
+      - name: ISCSIADM_HOST_PATH
+        value: /usr/local/sbin/iscsiadm
+```
+
+```shell
+helm upgrade --install --namespace storage --values iscsi_democratic_csi_helm.yml iscsi democratic-csi/democratic-csi
+```
+
+This keeps Talos v1.14 `workloadIsolation: true` enabled and requires no node reboots.
 
 
 
