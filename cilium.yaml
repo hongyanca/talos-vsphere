@@ -6,7 +6,7 @@ metadata:
   name: "cilium-secrets"
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
   annotations:
 ---
 # Source: cilium/templates/cilium-agent/serviceaccount.yaml
@@ -42,8 +42,8 @@ metadata:
   labels:
     cilium.io/helm-template-non-idempotent: "true"
 data:
-  ca.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURFekNDQWZ1Z0F3SUJBZ0lRUlM5RWNoazFMNTNHcGJsMnVZNGI4akFOQmdrcWhraUc5dzBCQVFzRkFEQVUKTVJJd0VBWURWUVFERXdsRGFXeHBkVzBnUTBFd0hoY05Nall4TURJMU1EVXdNVEF5V2hjTk1qa3hNREkwTURVdwpNVEF5V2pBVU1SSXdFQVlEVlFRREV3bERhV3hwZFcwZ1EwRXdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCCkR3QXdnZ0VLQW9JQkFRRGpiZjR1Kzl5YmJjQ21wWVpTRzlLYzhsN0EwTjFFMC92Ty9nQS95YlJlY2Nnbi9qLysKZUJDZ1VaRS9ET2t6ZUR0aWk2MlBVcTZ1azVsZUgwbW1sclZ6b1JtTFJoWHJ5R0pkeFAwYWhSc3BZd2tSa0tRUQpaU3ZDRUgwNHF5YlB4LzVMNkJqdktta3NjdU83QXhNci9qNExMc1pLeHNqRmFlbGJyb0ZXaVdxTWRCenZXeVh4CjlNT2s4c2xpalRRSDJYeTVmV0FwRVY2VmVma3NweE02NTIwcDVpdzJYeUc4YlpzNkNTWkRaNHU4ZGt1RTRDMGkKMzI5TVlXU2VLeUtIMGlXMzVvZXpFSEt1MHFrWlRHTkdJREJNbEZWUmY3OGZxVEZ0MDdRaW5qanplaFVHQU5Fdwo1b0VWeFhZci9nZCtPaUV6cVg0K3c5clNEL2RqU2dhTlVvblJBZ01CQUFHallUQmZNQTRHQTFVZER3RUIvd1FFCkF3SUNwREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0R3WURWUjBUQVFIL0JBVXcKQXdFQi96QWRCZ05WSFE0RUZnUVUzQWFaZm8reEE3eStlOENKVVFBcVJIVnN5b0V3RFFZSktvWklodmNOQVFFTApCUUFEZ2dFQkFBLzVaWGtZZzRyZjNpL3pNYTRJUHJvazZkMEUyWTAva2NlNFNDQkR1UThJeG5tU2VFV0ZKZmNVClJjYktJQUtWOTRtSjUxNFdRR2pQZGM0cEZnbGZDcWJlUE9ycmRuazZUV0M4SUNwVDJEWHlOVmNkeXRuWVk3MEoKRnExOEdLMWsrRUlaNjlHTHJnclpnMmtxSVpRQ0RSQ1RTcGhYdXdaaFJIK2FOdU5xY2RjY01nMlgxaUlTQVozYwpjWnRqMGxzS1NWdWE3Y210bXlpQi9NZ2E0ZVdvODU4elFxRGdsQytaT2FtL0RBTjlhWElRNkpNdUV0ZlhEcHYzClBEeElDcXdPL3kzc2g1a1ZLaCtici83T1hIYm45M0lwc1hDS2toR1oyZHdNVnZWbnUzL05WNTRRdS9pelNIWXkKRndteTc0M0hVQkVGQ3RKSS84emdSUHcreU5DM0lZMD0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-  ca.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcFFJQkFBS0NBUUVBNDIzK0x2dmNtMjNBcHFXR1VodlNuUEpld05EZFJOUDd6djRBUDhtMFhuSElKLzQvCi9uZ1FvRkdSUHd6cE0zZzdZb3V0ajFLdXJwT1pYaDlKcHBhMWM2RVppMFlWNjhoaVhjVDlHb1ViS1dNSkVaQ2sKRUdVcndoQjlPS3NtejhmK1MrZ1k3eXBwTEhManV3TVRLLzQrQ3k3R1NzYkl4V25wVzY2QlZvbHFqSFFjNzFzbAo4ZlREcFBMSllvMDBCOWw4dVgxZ0tSRmVsWG41TEtjVE91ZHRLZVlzTmw4aHZHMmJPZ2ttUTJlTHZIWkxoT0F0Ckl0OXZUR0ZrbmlzaWg5SWx0K2FIc3hCeXJ0S3BHVXhqUmlBd1RKUlZVWCsvSDZreGJkTzBJcDQ0ODNvVkJnRFIKTU9hQkZjVjJLLzRIZmpvaE02bCtQc1BhMGcvM1kwb0dqVktKMFFJREFRQUJBb0lCQUFqYXRld3ZXeEhrRG4yTwpjVEhPS245NHdpNmdreFRFYWdmUGhNUDIvdUkwYk5YOXhKRU1MSjJKUDIza2UwbkpNd3F0cEhheGdlS0RGWlFBCkJOYUxCSXA1YWF5dDhGbUxKaVUvYjVreU9ISCtqSkpWL3NVeW95YjlqRnFCODFOZ2xtcHZJVlZpWWREY3NqZ00KTVJsajN4ZUJYUy81R0VUelVDWUZIN3oyUWFNeEtVUjN6UGtCTmxJMXhLSks3R2JlK1RMaTR5bGVFczBiMURScgpFSHZULzVCUmxrRGJSSll5MCtqaHRTaEZyTzE1SEJHbmZIYWh0TXlsYloxY3BveXlib0tER0xGMCt6cnhTR09oCmp5SUdRUi9UNEt1Z2RyZHdlaFRWK3owc0QrTEdrVnpTU3A4Zk1zb3ZySlVGRW11dTdWblFJTG1oRnd1WnJLOTcKZnFYRGp5OENnWUVBNUsxSVlMc2RnMGUvbVBWUHpmWW1ocXdyUk00TE11OTRUaHlCVk5ZeGFEQTRZNmxVbWpyWAo5bFBWZS9nenNpVExtRm0zWU5VN3Y2emN5VFo2M3Z4OHFjNG1FT0RjOTNUN20veWoxVFJ2ajd3T1ZGWnBvYnlkCjBsY0dtS1ZYZWJJenM2dXdPMkJnUFFCL3I3QjY0UWZTaWVqVUFKUk5kaTlXaTR2TlByOGtQeGNDZ1lFQS9wcVAKY0xQODVORmdkSDhrdjFZSjE3Y2dQSXBPdnA1RWp4aHl0WVpURFRpU2xmMGNjY21WQ0FIaHlobjBxNU1sNTUzSQowVTdnWlAxMUIzd2hQM0ltOVhqcW9qVzJ6SFFJTG1HSzFISEZMam9KUFdHRFY5YzE5ZlZ2STB6SkJodEEyUnlMClZnTG81dnhMRU9rQ3JmeXFhTkJoSnBuZ09pQWVZTDA3YzFsZlQxY0NnWUVBNFordkovRzJ2czdOMWdkRVJEeTMKNm14NURKd1hKSnh1SVBPekQ1ZCtqQVAzdnkxVlVnNzVBZ3ZaT1VXOUMrbU9EN1dGWHo5RWdtdjJNM2xUWml2TQpmR1h2M1B0Z1NhL2NpUjJPTUZCYU9vRWJ5azZ3VG1vaGRXVjBGcXdjVVBCb1hyL3BVOHhWYUJyVDRPN0picm9mCkd2N2tIZVkxUDRTWmFYbjRlZzV4bnVVQ2dZRUF1bUdiTC80UzI4OEt0VDErUVROUzhUOTFzZHZ0MlUwekV5M3EKaTBoUjlCTzkrMTdYTzlVOTdDYTBpNmFFbmpXU1FnUVh4bUhma3c2WVpXcFJUSWpjVEViQVBRN2xTcmFHWnEyeApXK1FOWE5IUGdjZW94dDBjKzNrNGFyY0RVaDBSVTk2NWdiV1BtY2lIaTFHSVRLWHllZGhSeGxoTzlUNGQvdU9JCmFlQzdEUEVDZ1lFQXRteGpsZ0o3UVIrMkxhRTJtY1lhQ0U4Q2JVaFRRQ1FSaTBGbHl6Ukd2d1V2U3F1RkorV1MKZkN5UGJFRlZUUHc0bmNDaTBpWWwvcXF1d0VkMXJidEE2ZEdXQTZBbzBQMDVBcDErVVNwVU9KNWsxODNVanN4bAo0QlVQYlhiVU9SNnRDeWgwOUp2d3psdEV1TXNFNlFjeTBHK1dmOEpMQzZ2WnJxTjZPRW9HVGc4PQotLS0tLUVORCBSU0EgUFJJVkFURSBLRVktLS0tLQo=
+  ca.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURFekNDQWZ1Z0F3SUJBZ0lRRWkvL3hoTzhxUnVUTU8zNTFTcW1EakFOQmdrcWhraUc5dzBCQVFzRkFEQVUKTVJJd0VBWURWUVFERXdsRGFXeHBkVzBnUTBFd0hoY05Nall4TWpBMk1ESXpOREEwV2hjTk1qa3hNakExTURJegpOREEwV2pBVU1SSXdFQVlEVlFRREV3bERhV3hwZFcwZ1EwRXdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCCkR3QXdnZ0VLQW9JQkFRREpBWTVlK3VNTmR3ZHAzZWZEWkVmWVpxenpkb3lBSnBTMm9oMWc1c3RwcXhlZVJHWm4KbFdXdEx3Zm8zZi9LOFBVeE04UVMvR0Vqc0dkK21pTWlJZUZXMlB5L2hkbDA1N2pwWWFmY1JiQVo1RmVhQjlNVgplcUFib2toQ0N0UEZUR1JveUNSaFJVSytyckRCckhicFBndmdBY2xYWUppOHhLOUkxSGdFY0pVdWNzaEU1QWg2CmFGcFVYN2E1bG5mMjZVRHpCeGFyT3htUXdSZnhuNmhQaEVPNWcxc1hwbmUwelF5N1hFZ3hXY3AzNFd3Y2NNSWYKdG9vVlBwaVBNNVNFL2dDbGZDbWdiaExlVW9TZ0prc1NUSURVaG1ZOVdlVExSLzlCU09TbzZUVmlCazU1aWxPWQoxSTFKV0VPQ01XUXVDeEp5Wi9SQ1JEcXJHVFFLazNRTkcrZGhBZ01CQUFHallUQmZNQTRHQTFVZER3RUIvd1FFCkF3SUNwREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0R3WURWUjBUQVFIL0JBVXcKQXdFQi96QWRCZ05WSFE0RUZnUVVXMG4xNFVFVmlzZmZxQXBBZ2Q5TmdQdzlMamN3RFFZSktvWklodmNOQVFFTApCUUFEZ2dFQkFKSmluNWtZU2xlSmlqU2hId016OGNLWXBGZG1yVXBxWEZwLzh3cFRUODZhRC83U296b0ZVQ282CnNYZ3RwUTlEdzhqY2JLMHg0VlBMRjFUeWZ6MEpva2RNTWdRMlZkZTdGY2NuSEgzSTkwVDZSYWxrQmhsT05sbTgKV0p6aDRJOUZiUXdlVCsyUWxwVW44RzhUbGp4Q25FRXp4alJOZmRYVDFMdy9USXJ3YWtXUnFwYnBMMVlDRkkwUApEMHRKaWRNa3VLQzRKdEE2dHBNWTBKQnl0aUpBTkM3R1Z4TTR4bVIzV1hIVDFaaWZ0UitEMk5hSGlUZy9sdis1CkZJSUhyekxyQ2Y2ZzV1YnBZcGFwSEk5Z3JOM2FJclBkRTEvbmEweW5ReUFsTTQ2UXhCc0NiS1I1SUJOWCtmcksKK0JJb0p3WlJhMkVKbFJIeGo3TkI0MGRWQmt6dXVjZz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+  ca.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFb2dJQkFBS0NBUUVBeVFHT1h2cmpEWGNIYWQzbncyUkgyR2FzODNhTWdDYVV0cUlkWU9iTGFhc1hua1JtClo1VmxyUzhINk4zL3l2RDFNVFBFRXZ4aEk3Qm5mcG9qSWlIaFZ0ajh2NFhaZE9lNDZXR24zRVd3R2VSWG1nZlQKRlhxZ0c2SklRZ3JUeFV4a2FNZ2tZVVZDdnE2d3dheDI2VDRMNEFISlYyQ1l2TVN2U05SNEJIQ1ZMbkxJUk9RSQplbWhhVkYrMnVaWjM5dWxBOHdjV3F6c1prTUVYOForb1Q0UkR1WU5iRjZaM3RNME11MXhJTVZuS2QrRnNISERDCkg3YUtGVDZZanpPVWhQNEFwWHdwb0c0UzNsS0VvQ1pMRWt5QTFJWm1QVm5reTBmL1FVamtxT2sxWWdaT2VZcFQKbU5TTlNWaERnakZrTGdzU2NtZjBRa1E2cXhrMENwTjBEUnZuWVFJREFRQUJBb0lCQURqQmlMckc2cCtkc1dreQpNRVBhcC9LeG96b25paXFST2tLTGFmSTNtTTRnY2szTkVJRkZETzJtcnZ3UTJ5NHBkWUpNRkp3cnlSM3pySFZ4Ci9tT2YzMm5QWVNhUEc4VEh2VTJndG00YSswdUVUenY5NDV0WUFhZHIzaTFQczFZdGFOaXhVcHhvbXgwT1pIaDcKUXlRKzBjbVJsNUZsaEJzaENrRnRST28wQTl1V0sxektqOUI2MU9QRVFUbnVRTGJrdkpCaC9LRllUVDNKQkpwcwpnTmd0eFlPeEt6S3pWUXFDTmRSa3Jub04wb1IySy9ucWVMQnVLTTBLZGppMW5DV0hzTE9WZFZubkxNMmgrVGRhCnBIUDdPZ05Cem9UQks4MnhDbkIyVHNtRXBjVm9UMDJ5N2h3R2pOMUdCMmRmVS94NGtob2FRczVleVhjS0VrUkcKdTRxNTB5VUNnWUVBNUhQY3pCYWF0S2p6Z2dPdWd2c1VQWDVaOHRMcmxCY1VGN29IbFFrZU8zNWpTSW8yU3FDWgp6bTRmcDl3ZCs4bXl3TGlDWFpiRVFiS29idUZoaTgvbU01c1VuS3F6cFk0bFhXQmQyOCtQTno1SVZiM0Z1ZEZrCkNnek5jbEZZUURlRkV6SVIwOTVRbTBKbms5S3BzcEltUnhERlovREVuRm1KYzBiaDZRRVJxdWNDZ1lFQTRUNXgKZGFZTHZrazU2MGJQeDZXNDhCS1NOSEQ0aWMzZDFIQ2hiR1lPYVVWUHdwZmNuSUE5c24veUQvTTZqZXRIS2VOZApZQlRzQTBEYSs5dXJRaytHZUhTR0RrTWZhNFIxWWh2VWdDaEhlZkczUzdiZ3duS1V6NmI5bEtBWHFBTXpkZE14CkhoMmtOVU5sakNCZzVlUUxjR0tjdGgzRHZXUnpsU0I2bFRIbUduY0NnWUFCM2xDMytwZFpVdWhxNzh6RmxYZ2MKNktPanNNWHNlQ1BaN2RPU0RIa0swNFhNV2hVSGx6aXF6NHZDdTdJakZRczVPRWtZcXRzQURvNENHaVhLRnZFegpDdG1vVGwwWnhZZllzNmtRMnltNHNmRzFnYy9VTFRvOE9zNlRXTWIzLzN3L0kvR3hZZWdXM1B3cjRWVXgrTEFICmRNT29qZmVOcjgzSCs1UnRhMnpSa1FLQmdHdmhlWHdzekVFV1YyeE5uU1QxUmMrT1JZSmlmVmViUjEwQm1QOFAKSG1Yak1hRjFGTS9NU0VDZk1UUGNmallNOHllbjQwZ3FuU090dzNTUHNNWHd5dW9VZlVTRmQ1NEtjaUpNVEFvWgp3S295VUdVdU1SWlF4TjkwRHM1Sm95cndaWXhRVzUwZCsxRWJkNTZXdjNJOE9CSmEyTTRORVh3N2lYUnFldXZNClczWmZBb0dBVEZtcCtXaFJvc0w0Vy9kaGYvSDJ3RFRnY0Q0WFlaYytQSlJPdFNPcjE5Tnd3YStMSnhtRzFndWkKWmRqandFUlFnMGVjWU5WYUV0end1N3c0OTd2eGovYjhtZExyL1d4OWpEbGpiUWZmZDdUQzI5aEpBaFdhTXdTcgpMczJ0OWFabStTR3RwUEhsK3dyYWo2ZTNHUVdGQUR0dGhVaytKNW5FNUVKMklwYy8rMlU9Ci0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg==
 
 ---
 # Source: cilium/templates/hubble/tls-helm/server-secret.yaml
@@ -58,9 +58,9 @@ metadata:
   annotations:
 type: kubernetes.io/tls
 data:
-  ca.crt:  LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURFekNDQWZ1Z0F3SUJBZ0lRUlM5RWNoazFMNTNHcGJsMnVZNGI4akFOQmdrcWhraUc5dzBCQVFzRkFEQVUKTVJJd0VBWURWUVFERXdsRGFXeHBkVzBnUTBFd0hoY05Nall4TURJMU1EVXdNVEF5V2hjTk1qa3hNREkwTURVdwpNVEF5V2pBVU1SSXdFQVlEVlFRREV3bERhV3hwZFcwZ1EwRXdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCCkR3QXdnZ0VLQW9JQkFRRGpiZjR1Kzl5YmJjQ21wWVpTRzlLYzhsN0EwTjFFMC92Ty9nQS95YlJlY2Nnbi9qLysKZUJDZ1VaRS9ET2t6ZUR0aWk2MlBVcTZ1azVsZUgwbW1sclZ6b1JtTFJoWHJ5R0pkeFAwYWhSc3BZd2tSa0tRUQpaU3ZDRUgwNHF5YlB4LzVMNkJqdktta3NjdU83QXhNci9qNExMc1pLeHNqRmFlbGJyb0ZXaVdxTWRCenZXeVh4CjlNT2s4c2xpalRRSDJYeTVmV0FwRVY2VmVma3NweE02NTIwcDVpdzJYeUc4YlpzNkNTWkRaNHU4ZGt1RTRDMGkKMzI5TVlXU2VLeUtIMGlXMzVvZXpFSEt1MHFrWlRHTkdJREJNbEZWUmY3OGZxVEZ0MDdRaW5qanplaFVHQU5Fdwo1b0VWeFhZci9nZCtPaUV6cVg0K3c5clNEL2RqU2dhTlVvblJBZ01CQUFHallUQmZNQTRHQTFVZER3RUIvd1FFCkF3SUNwREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0R3WURWUjBUQVFIL0JBVXcKQXdFQi96QWRCZ05WSFE0RUZnUVUzQWFaZm8reEE3eStlOENKVVFBcVJIVnN5b0V3RFFZSktvWklodmNOQVFFTApCUUFEZ2dFQkFBLzVaWGtZZzRyZjNpL3pNYTRJUHJvazZkMEUyWTAva2NlNFNDQkR1UThJeG5tU2VFV0ZKZmNVClJjYktJQUtWOTRtSjUxNFdRR2pQZGM0cEZnbGZDcWJlUE9ycmRuazZUV0M4SUNwVDJEWHlOVmNkeXRuWVk3MEoKRnExOEdLMWsrRUlaNjlHTHJnclpnMmtxSVpRQ0RSQ1RTcGhYdXdaaFJIK2FOdU5xY2RjY01nMlgxaUlTQVozYwpjWnRqMGxzS1NWdWE3Y210bXlpQi9NZ2E0ZVdvODU4elFxRGdsQytaT2FtL0RBTjlhWElRNkpNdUV0ZlhEcHYzClBEeElDcXdPL3kzc2g1a1ZLaCtici83T1hIYm45M0lwc1hDS2toR1oyZHdNVnZWbnUzL05WNTRRdS9pelNIWXkKRndteTc0M0hVQkVGQ3RKSS84emdSUHcreU5DM0lZMD0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURWekNDQWorZ0F3SUJBZ0lSQUp5YVY0NCs5cjZudWxlTzdrd1hHdEF3RFFZSktvWklodmNOQVFFTEJRQXcKRkRFU01CQUdBMVVFQXhNSlEybHNhWFZ0SUVOQk1CNFhEVEkyTVRBeU5UQTFNREV3TWxvWERUSTNNVEF5TlRBMQpNREV3TWxvd0tqRW9NQ1lHQTFVRUF3d2ZLaTVrWldaaGRXeDBMbWgxWW1Kc1pTMW5jbkJqTG1OcGJHbDFiUzVwCmJ6Q0NBU0l3RFFZSktvWklodmNOQVFFQkJRQURnZ0VQQURDQ0FRb0NnZ0VCQU1KeEFRR2EycVA0Y0FQQ0dSQVoKWjNWVkx5VTkrMUxGRGlyeUFtNE11dHRvazVWbmlxU3I0WE5ZRVNFd0JneUtSb2Q5RHhYYlF6c0RWbUYwVG9WNgpWRlVHeHhXbjRGNUJUaGd6QUhxQVRvTTZvNFlSck1JMkEvbmEveGJPWEhjaUduL1NJNjQzSTVIK0hkYlBQUE1xCkRNRTFFR0thdkk1ZFpkOE9ENEdqUTRSNVRsK2RrcEs1RFlvam93RHdpdjJ0NEZHSWhWNXpqOXJRcVF2eWg3RUkKOHh2aVlQeUFwb3VoeHU1Z2V6UjBmakwyUElMS3dlTEVaTVQ3UzZ3WTVKSTZPMXZBWGRRSVhudUExRytmcVg0WQpUL0VXZ2RmdGs3N3pWbHBRZ0Zrc3RDMko2eG1aaWhpUFRzd1RnU2taSzh6aXlKZkhBNGkxRDV2L3ltY0g5eGZmCkRuRUNBd0VBQWFPQmpUQ0JpakFPQmdOVkhROEJBZjhFQkFNQ0JhQXdIUVlEVlIwbEJCWXdGQVlJS3dZQkJRVUgKQXdFR0NDc0dBUVVGQndNQ01Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVTNBYVpmbyt4QTd5KwplOENKVVFBcVJIVnN5b0V3S2dZRFZSMFJCQ013SVlJZktpNWtaV1poZFd4MExtaDFZbUpzWlMxbmNuQmpMbU5wCmJHbDFiUzVwYnpBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQVFFQVhWOVlHRVR1WGxaRnV4RjAxb1ZKcjduSkF1NHIKRXBwM29ibURWeUtsS0JXV3RFT1R2dVBjUmFTM3JaTFI0TzVCNGZzRWVkemlWQ09uNHdwN25xVkUxVGFlc3ErOQpsck5jRkdMR2VVcnplbnBCREF5YkhWSVpsU2p2RmoxcU5ablNvalM0V0NRNjUyaHJSOXFWRDRLNVB2M0QzSHN0CmhycXdVVVNKbzl5Sy9mL1BpQVZyanVMdWtQcjExV1phd1AzME5wMGJVbXlJZjRIRlVvY0VVdEJWdWFrVVIydFMKaDBVMUtTMlNoUnFBbmtSWHhFZ3NuaVlTNTBNdGxZTzVHQjVVRTBsMkdaT2VUN3pIRUxJdTRkeVFXaUp6dXBBUgpKRURpb1pNaXVyV3ArNlpVbHpuSU9zVFFaSmFBVXByTmFvTTV1Mmd5SEFmRWk3NGVBUkh0ZzFXcWFBPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-  tls.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcEFJQkFBS0NBUUVBd25FQkFacmFvL2h3QThJWkVCbG5kVlV2SlQzN1VzVU9LdklDYmd5NjIyaVRsV2VLCnBLdmhjMWdSSVRBR0RJcEdoMzBQRmR0RE93TldZWFJPaFhwVVZRYkhGYWZnWGtGT0dETUFlb0JPZ3pxamhoR3MKd2pZRCtkci9GczVjZHlJYWY5SWpyamNqa2Y0ZDFzODg4eW9Nd1RVUVlwcThqbDFsM3c0UGdhTkRoSGxPWDUyUwprcmtOaWlPakFQQ0svYTNnVVlpRlhuT1AydENwQy9LSHNRanpHK0pnL0lDbWk2SEc3bUI3TkhSK012WThnc3JCCjRzUmt4UHRMckJqa2tqbzdXOEJkMUFoZWU0RFViNStwZmhoUDhSYUIxKzJUdnZOV1dsQ0FXU3kwTFluckdabUsKR0k5T3pCT0JLUmtyek9MSWw4Y0RpTFVQbS8vS1p3ZjNGOThPY1FJREFRQUJBb0lCQUFqMkVlaWFPZ2lXOWk5dgp3V3BZN2k2RUtWTGhyTTVZOHBrQ2ZZWXRzTkNIM09pWDFLSytPc2U4R1ZFMFBwbUdKNExIMTRUeEp6YmNwYmJvCjVPMkpHaWtWMGE1RW41eVNEU0NLeVROQ2hjSTBJNlJpa0NhRTFmcmY3SXFIVmMrY2t5Z1RWSERZT29JK3hydXQKcndIVVdlU0kyZkFSY01nRzVya0ZZSGpHUUVoWmErZUkrTGw5Wk1ZV29WWjhqZm1WTWtRUHBhTUFhcjBxN0RuMgp1MWloWGF3clVQdFVUaFA2ajhYMS9nZmdiZ3ZFYW9jdTRVeVFka3habEN1R0tjN3k3SWJNWC9JTjYwR2REM1pqCklENjgvSDdSQS92NmZCcUNYRU81WjZha1QwQTNubnlHVm1qWFkyWjduRkxhd2h5OFh3SDdlOWVtbGtlWnZudnkKRUlxbmFWa0NnWUVBNDY5OUZNc1VaL2JBWXVSZVNzNThyQXdJdkhkYmJJZWpFcjBSeEIxT1gyekV4cTJCOGt1Zwpmc3pIWHdFNUxHRnkvbXNrTTNBTWRGWGhyQkMyYjI5SkxZMnk0eUNTc1FBaEJDSXdkT0Rpcll0OW5GN3RmZzdDCk1Jc3NkeDNYNXZXQVVFakFSM3Q4ZUh6ZXZMdk1uVVdmU09vbHV1YmVNNFVib2NVNEdIVytCUWNDZ1lFQTJwOHIKU01qYWg2Wkp4Uy9ucmppZW53OTNLa2pNTHc1OFhGeGtUQ2hkdWJIUDFYdG1kb1hidlEwMVhteGkvZy9TRy94NgpFYXBGZ3hBRFg0RkkvRDhlM2YzWTFVQytmZElBd3NFWVFsS0UzTUtpVWtBU1dmTzRqc1BZWWxNSVhDUnZqd0ZsCk84UlpvN3pERnpaSTZqNlJxcHBtUFdwNU9lSHUzV1RvODBsNktzY0NnWUVBMUFqUmkxTzBKVDE5M0pxZjFUcUcKa0JLRThENlhQWEx6UXJnZ20ycFBXajZJNGgwakx1bVBCWWJmQkhLM004VnN1ZEk5WEVtMHo0SkxMMXBCQzNXdgp5R1IxZTE4U1BSUEpxM2ZMZUkwVmpGaWpHY1N0bHY5WGlLMlRNenJ2blg1emlGQzMvOW5ZQ0wwQkVQSXpreU1MCk8zUVN2d1BSV2xsVGFrdW4rZDlzbm5FQ2dZRUEwYTljaXFEcXlMUjdpUCtialFTTlR5NDhNM2hETHRjTC9HSTUKYUxwR3V2YUt5czFpeDBjNExTbGdDTUtZWittd3Nsc0VrYkRvbnY1YTNkMVlyV2UxS1dKeCtJZnlyU2NneDZzQQpvNHdXRnM4dmRRZ3pFY2VyT25NcE5aVkNMVzVjK2FKekFGSWhUK1Nha2NibFJKYmlpK2t2S3JUV3RPZTRmT3h1CmFmb05qTDBDZ1lBZ3RFSzI0VHhzZzlpOFdmNFMzclh4SzdkNnZvWkZiZkNGbXAvU21LWlY3ZW92QnduOWpKY3AKM2VKWXJ5TkNJb3BQYk9UUjZhcm9nZUwxUWxSRkRTUG4xYXFtWWFtZmh6QjRvbFVFVTFoenFYQXE1SWl3N2JzNQpmSS9mNVVMZ3gyRGoyWXZlZ0ZOTDBoNkptY2Vmd2dHNDE0OW03WTgyQWFjRXQxZk9mSHZqckE9PQotLS0tLUVORCBSU0EgUFJJVkFURSBLRVktLS0tLQo=
+  ca.crt:  LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURFekNDQWZ1Z0F3SUJBZ0lRRWkvL3hoTzhxUnVUTU8zNTFTcW1EakFOQmdrcWhraUc5dzBCQVFzRkFEQVUKTVJJd0VBWURWUVFERXdsRGFXeHBkVzBnUTBFd0hoY05Nall4TWpBMk1ESXpOREEwV2hjTk1qa3hNakExTURJegpOREEwV2pBVU1SSXdFQVlEVlFRREV3bERhV3hwZFcwZ1EwRXdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCCkR3QXdnZ0VLQW9JQkFRREpBWTVlK3VNTmR3ZHAzZWZEWkVmWVpxenpkb3lBSnBTMm9oMWc1c3RwcXhlZVJHWm4KbFdXdEx3Zm8zZi9LOFBVeE04UVMvR0Vqc0dkK21pTWlJZUZXMlB5L2hkbDA1N2pwWWFmY1JiQVo1RmVhQjlNVgplcUFib2toQ0N0UEZUR1JveUNSaFJVSytyckRCckhicFBndmdBY2xYWUppOHhLOUkxSGdFY0pVdWNzaEU1QWg2CmFGcFVYN2E1bG5mMjZVRHpCeGFyT3htUXdSZnhuNmhQaEVPNWcxc1hwbmUwelF5N1hFZ3hXY3AzNFd3Y2NNSWYKdG9vVlBwaVBNNVNFL2dDbGZDbWdiaExlVW9TZ0prc1NUSURVaG1ZOVdlVExSLzlCU09TbzZUVmlCazU1aWxPWQoxSTFKV0VPQ01XUXVDeEp5Wi9SQ1JEcXJHVFFLazNRTkcrZGhBZ01CQUFHallUQmZNQTRHQTFVZER3RUIvd1FFCkF3SUNwREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0R3WURWUjBUQVFIL0JBVXcKQXdFQi96QWRCZ05WSFE0RUZnUVVXMG4xNFVFVmlzZmZxQXBBZ2Q5TmdQdzlMamN3RFFZSktvWklodmNOQVFFTApCUUFEZ2dFQkFKSmluNWtZU2xlSmlqU2hId016OGNLWXBGZG1yVXBxWEZwLzh3cFRUODZhRC83U296b0ZVQ282CnNYZ3RwUTlEdzhqY2JLMHg0VlBMRjFUeWZ6MEpva2RNTWdRMlZkZTdGY2NuSEgzSTkwVDZSYWxrQmhsT05sbTgKV0p6aDRJOUZiUXdlVCsyUWxwVW44RzhUbGp4Q25FRXp4alJOZmRYVDFMdy9USXJ3YWtXUnFwYnBMMVlDRkkwUApEMHRKaWRNa3VLQzRKdEE2dHBNWTBKQnl0aUpBTkM3R1Z4TTR4bVIzV1hIVDFaaWZ0UitEMk5hSGlUZy9sdis1CkZJSUhyekxyQ2Y2ZzV1YnBZcGFwSEk5Z3JOM2FJclBkRTEvbmEweW5ReUFsTTQ2UXhCc0NiS1I1SUJOWCtmcksKK0JJb0p3WlJhMkVKbFJIeGo3TkI0MGRWQmt6dXVjZz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURWekNDQWorZ0F3SUJBZ0lSQVAyNWRuVGdwdW1jVFNrQTBxSVRYRGd3RFFZSktvWklodmNOQVFFTEJRQXcKRkRFU01CQUdBMVVFQXhNSlEybHNhWFZ0SUVOQk1CNFhEVEkyTVRJd05qQXlNelF3TkZvWERUSTNNVEl3TmpBeQpNelF3TkZvd0tqRW9NQ1lHQTFVRUF3d2ZLaTVrWldaaGRXeDBMbWgxWW1Kc1pTMW5jbkJqTG1OcGJHbDFiUzVwCmJ6Q0NBU0l3RFFZSktvWklodmNOQVFFQkJRQURnZ0VQQURDQ0FRb0NnZ0VCQUwyTTdtbUZ0c0QrUk9ZVmhvUjcKL2dpRHd4VUJ3NUJtODRxQi9hZnBzbVR5R3BjdHQzYVV0YjJRQXcvMFdhMGwydUhobUNsWmtPajFKMFQ3RDdOTwpqR3ZLZkV4SGF1VUJoa0xsUDhxOGFWbUhBSFNHUHR5R2NWMzBKUWR4WGFVUWN0UFNCV2hYVjRHSzcvWkJWTjVOCnFacEJtdHdrRlJrc2wxcVhLQS9hTkRTSHA1VGIza3BXYkFSS2J4NjYvYUYvejhhVkQzcFBIZC9DWWlnZi9jUkQKcENkTlFtdXlrK1BtdXlsVUhoZ1RpNm1Sc1ZjVEtLK0VnUVdsWWtoczI1YU1uOU1FakFtNFBWdUl2WkxyVFNrdgowdnNKeStwN0VUWCt6UTRiVm9CenIwbExrbHVvcmNyWk1jMW1EMUFYaXVCOWh2SEljYmFuT0pnMkduWk84MXgxCjl0RUNBd0VBQWFPQmpUQ0JpakFPQmdOVkhROEJBZjhFQkFNQ0JhQXdIUVlEVlIwbEJCWXdGQVlJS3dZQkJRVUgKQXdFR0NDc0dBUVVGQndNQ01Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVVcwbjE0VUVWaXNmZgpxQXBBZ2Q5TmdQdzlMamN3S2dZRFZSMFJCQ013SVlJZktpNWtaV1poZFd4MExtaDFZbUpzWlMxbmNuQmpMbU5wCmJHbDFiUzVwYnpBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQVFFQUUzREVzSm9OMEg1SXY3NjE3aHgveWo2QVZCY0cKRDhLVkNvL1V4c2lYRXZ2NUhERy90dHdKbmhiaGxaUzRqeW94akdMVHo1N3BYYlZ6K29OandQOWVPWTQ2VzlOagprOFZuZER0V2JRY3R2bDJpMk5IeUlJQk9IMnJzRm9WbGkzdTI1Ni9PazZtcndwWmhwZ2tQbFBXOEp2Mm5OWFYzCkdTelpsQ1p0Uy9HWWVydi8vUmZ5ekJhNXZ3WGZXdmMvOTN2NDJlc3JzV3NCa3A1MXA5WTVML2xpekFoNnVTcG4KVWxhKzMrSElMRkNmYk5NOC8wbEhMWmxoMTc3RjdvVkhXa3RUQkpSaUs3SjJ5SUpaZ0s2Zi94SVNSdk5lN2FaSQptRGlYZnEzdFdzOCtmb21PMTNTdmpBNEdJVStKR0pVb2xtdGZCUHNiL2VzQ3JhM240NUJuMWJ3ZjdRPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+  tls.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcEFJQkFBS0NBUUVBdll6dWFZVzJ3UDVFNWhXR2hIditDSVBERlFIRGtHYnppb0g5cCtteVpQSWFseTIzCmRwUzF2WkFERC9SWnJTWGE0ZUdZS1ZtUTZQVW5SUHNQczA2TWE4cDhURWRxNVFHR1F1VS95cnhwV1ljQWRJWSsKM0laeFhmUWxCM0ZkcFJCeTA5SUZhRmRYZ1lydjlrRlUzazJwbWtHYTNDUVZHU3lYV3Bjb0Q5bzBOSWVubE52ZQpTbFpzQkVwdkhycjlvWC9QeHBVUGVrOGQzOEppS0IvOXhFT2tKMDFDYTdLVDQrYTdLVlFlR0JPTHFaR3hWeE1vCnI0U0JCYVZpU0d6YmxveWYwd1NNQ2JnOVc0aTlrdXROS1MvUyt3bkw2bnNSTmY3TkRodFdnSE92U1V1U1c2aXQKeXRreHpXWVBVQmVLNEgyRzhjaHh0cWM0bURZYWRrN3pYSFgyMFFJREFRQUJBb0lCQUM1MFF4dkdZdmNpZWNVLwp3a05tMWVmRlR3S3ZkM3ZFMTJ2N0Zxelh0OXBJZ1Y3S20vdHFUNjRoQkxjY3hmdUsydjFmMmZoTVZKamJPQ0FPClBaZE9xVmhqZkJuL3FNRnVJYmIwVXpGL0FueW4rdU1UNFlVUFIrcGtRc3p6cWlVaGhsckdUbi8zWStGQ0tUUWIKWjg3QmpzN1l4RGl1ZVNNOXkrd3VQbW5BS3VveVpvQTJ0NUJtYTJyM1JZTFBlK2NVV0Mzck5NcVpWaHhlS0NwQQpjUGp1QXdqazN4Nnl0QWg4TFV1TFBMV29jY2dvbTFuM3RPM3E4L05XK25CdkNMTXA1QThPcmpGWXZLZzFrbXovCjR6cGdDKzZ1RjRYWDFZZkhVNlU2OWpUay81ckhhM1dKL2U2ODlicytGUWpuRUtCYm0wZDRIbkFEU2RDNFptK0EKVENsYytRY0NnWUVBN2picEc3R25JUzkzYUJwWWlSUTBrMTNoVVhWN21QL3NpZnFjYWVFOXA0aXl4elRQU0pYcgozdWcrbm9GT29mUDBjbHBoTTBVczI2TGQvK0FpUVREbS9tVWhZN0laR3dFdng4TkowV3VxazYycHRIRUVzbkY3CnE3NzBHemNmV3A3YmQzVXNYOGtadHgrZnpBeU1pOUJkbHFrWjI0UDM0bVhYMjdITG85Ry9rV2NDZ1lFQXk3UGkKNzcrK0xJeXd5STFLV2o1NUVFMWtsaytEWEJ1WDVlVC92cTBvbjBxeUNkMXZQWlFQSjJUVmhDby9jMjBxbjFuNwp6L3MySHZwUlNDcG80blB6V0NUTjdtRnc1VmNkd3ZjaFJMOWJaemVhUitHbDhQemZ0aUxmclBhN1M0TTBUcDlICnNQK25XejZRbmRQMlZkV3VnaWR0YkRTTjJpZEZkMGV0VXBkdit3Y0NnWUVBcDFYeFdGL3FURmlBbzZObU1CeisKZGNyTDNhSU9pY0sxa1pOM1RyVkh6eWtxbE44WEFTRTNpT1ZTSDV3cjlYNWVaL252TDhuWElnNTlyaUh2VGlZaApEZkZTakNydWtkYTZqclF6WmFZaE5BNFpHVVVQREo3RlJqY2tXUDNXeTV5dUJITk9FWmM5dGpMRDJOMnoyUDhzCnp3bkl2VGd0NkY2c1RJclB4eXN2Uzk4Q2dZQlNvMUNPU0xCQzdIU1BkOXBSRUFVWEd2NlNpQUZYYlk1SzRvTHAKL045ODk5V1FjUGUrK0lESlQzdmJXVFJTaEZnRk80RVBsKzhWMUNFRGNNa0tEVllNVFNvSjZoZmR3bUM5aG5wRgpwSWZWTU5aekVOUzhGaW8vZnBoVlYrY1Z0RTJWRThNR3lFQkJvUGtVUGpneUREVDJjajVPNW1jaHVFclRJQTN0CmNxZ29Jd0tCZ1FEYW9Ca3J1SENZdlF3eE42OXJBYTlpazZjOHdRWFVGWU1PZ1d3dFVOSisySkJmRk0zT2NlaXcKQmZoM3dOY0VpcEpSV2gyV1ZaSkZvL3IrMGYwb0VrN3p4OWltVGJmelZZVHZFaTlRMWp0OENWSXp6Vy9sZmVLMQpFNmprM2xzU2I5anJKOWluSVVhZm1hdXBqRG9FdjhsKzdJWGgvV3dFeTV4VEM1aTF0VmxVbVE9PQotLS0tLUVORCBSU0EgUFJJVkFURSBLRVktLS0tLQo=
 
 ---
 # Source: cilium/templates/cilium-configmap.yaml
@@ -363,7 +363,7 @@ metadata:
   name: cilium
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 rules:
 - apiGroups:
   - networking.k8s.io
@@ -476,7 +476,7 @@ metadata:
   name: cilium-operator
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 rules:
 - apiGroups:
   - ""
@@ -739,7 +739,7 @@ metadata:
   name: cilium
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -757,7 +757,7 @@ metadata:
   name: cilium-operator
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -776,7 +776,7 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 rules:
 - apiGroups:
   - ""
@@ -796,7 +796,7 @@ metadata:
   namespace: "cilium-secrets"
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 rules:
 - apiGroups:
   - ""
@@ -816,7 +816,7 @@ metadata:
   namespace: "cilium-secrets"
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 rules:
 - apiGroups:
   - ""
@@ -837,7 +837,7 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 rules:
 # ZTunnel DaemonSet management permissions
 # Note: These permissions must always be granted (not conditional on encryption.type)
@@ -870,7 +870,7 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -889,7 +889,7 @@ metadata:
   namespace: "cilium-secrets"
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -908,7 +908,7 @@ metadata:
   namespace: "cilium-secrets"
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -927,7 +927,7 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -951,7 +951,7 @@ metadata:
     k8s-app: cilium-envoy
     app.kubernetes.io/name: cilium-envoy
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
     io.cilium/app: proxy
 spec:
   clusterIP: None
@@ -975,7 +975,7 @@ metadata:
     k8s-app: cilium
     app.kubernetes.io/part-of: cilium
     app.kubernetes.io/name: hubble-peer
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 
 spec:
   selector:
@@ -998,7 +998,7 @@ metadata:
     k8s-app: cilium
     app.kubernetes.io/part-of: cilium
     app.kubernetes.io/name: cilium-agent
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 spec:
   selector:
     matchLabels:
@@ -1015,7 +1015,7 @@ spec:
         k8s-app: cilium
         app.kubernetes.io/name: cilium-agent
         app.kubernetes.io/part-of: cilium
-        helm.sh/chart: cilium-1.20.4
+        helm.sh/chart: cilium-1.20.5
     spec:
       securityContext:
         appArmorProfile:
@@ -1024,7 +1024,7 @@ spec:
           type: Unconfined
       containers:
       - name: cilium-agent
-        image: "quay.io/cilium/cilium:v1.20.4@sha256:20fe92e4c86641233a450098c158d2d29085f3419931ab6bf681d2485dedf16e"
+        image: "quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526"
         imagePullPolicy: IfNotPresent
         command:
         - cilium-agent
@@ -1203,7 +1203,7 @@ spec:
         
       initContainers:
       - name: config
-        image: "quay.io/cilium/cilium:v1.20.4@sha256:20fe92e4c86641233a450098c158d2d29085f3419931ab6bf681d2485dedf16e"
+        image: "quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526"
         imagePullPolicy: IfNotPresent
         command:
         - cilium-dbg
@@ -1234,7 +1234,7 @@ spec:
             drop:
               - ALL
       - name: apply-sysctl-overwrites
-        image: "quay.io/cilium/cilium:v1.20.4@sha256:20fe92e4c86641233a450098c158d2d29085f3419931ab6bf681d2485dedf16e"
+        image: "quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526"
         imagePullPolicy: IfNotPresent
         env:
         - name: BIN_PATH
@@ -1272,7 +1272,7 @@ spec:
       # from a privileged container because the mount propagation bidirectional
       # only works from privileged containers.
       - name: mount-bpf-fs
-        image: "quay.io/cilium/cilium:v1.20.4@sha256:20fe92e4c86641233a450098c158d2d29085f3419931ab6bf681d2485dedf16e"
+        image: "quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526"
         imagePullPolicy: IfNotPresent
         args:
         - 'mount | grep "/sys/fs/bpf type bpf" || mount -t bpf bpf /sys/fs/bpf'
@@ -1288,7 +1288,7 @@ spec:
           mountPath: /sys/fs/bpf
           mountPropagation: Bidirectional
       - name: clean-cilium-state
-        image: "quay.io/cilium/cilium:v1.20.4@sha256:20fe92e4c86641233a450098c158d2d29085f3419931ab6bf681d2485dedf16e"
+        image: "quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526"
         imagePullPolicy: IfNotPresent
         command:
         - /init-container.sh
@@ -1338,7 +1338,7 @@ spec:
           mountPath: /var/run/cilium # wait-for-kube-proxy
       # Install the CNI binaries in an InitContainer so we don't have a writable host mount in the agent
       - name: install-cni-binaries
-        image: "quay.io/cilium/cilium:v1.20.4@sha256:20fe92e4c86641233a450098c158d2d29085f3419931ab6bf681d2485dedf16e"
+        image: "quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526"
         imagePullPolicy: IfNotPresent
         command:
           - "/install-plugin.sh"
@@ -1507,7 +1507,7 @@ metadata:
     app.kubernetes.io/part-of: cilium
     app.kubernetes.io/name: cilium-envoy
     name: cilium-envoy
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 spec:
   selector:
     matchLabels:
@@ -1525,14 +1525,14 @@ spec:
         name: cilium-envoy
         app.kubernetes.io/name: cilium-envoy
         app.kubernetes.io/part-of: cilium
-        helm.sh/chart: cilium-1.20.4
+        helm.sh/chart: cilium-1.20.5
     spec:
       securityContext:
         appArmorProfile:
           type: Unconfined
       containers:
       - name: cilium-envoy
-        image: "quay.io/cilium/cilium-envoy:v1.39.5-1792733054-8c73b2816bc8239e27f1fd53b271884688137459@sha256:547ab45f6092f681d9f54f3be9fa8fb1e705c9c5dc2df388efe3a52aa6965629"
+        image: "quay.io/cilium/cilium-envoy:v1.39.6-1794557904-dee711ff0e84b106edd0abcdd71961af1b870359@sha256:bdef13043ebaa7b9dcd8e3a86be41080bb5369e017cd759a12daf89e2b8fafe7"
         imagePullPolicy: IfNotPresent
         command:
         - /usr/bin/cilium-envoy-starter
@@ -1692,7 +1692,7 @@ metadata:
     name: cilium-operator
     app.kubernetes.io/part-of: cilium
     app.kubernetes.io/name: cilium-operator
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.5
 spec:
   # See docs on ServerCapabilities.LeasesResourceLock in file pkg/k8s/version/version.go
   # for more details.
@@ -1720,14 +1720,14 @@ spec:
         name: cilium-operator
         app.kubernetes.io/part-of: cilium
         app.kubernetes.io/name: cilium-operator
-        helm.sh/chart: cilium-1.20.4
+        helm.sh/chart: cilium-1.20.5
     spec:
       securityContext:
         seccompProfile:
           type: RuntimeDefault
       containers:
       - name: cilium-operator
-        image: "quay.io/cilium/operator-generic:v1.20.4@sha256:7a7a3489dc66ad67e420d285c8a8d2e169b0957ad15e120f593d27081bf38d82"
+        image: "quay.io/cilium/operator-generic:v1.20.5@sha256:c6e7de6665aa9701db86c4fe46828a75a0d167afe084a9ffb5bce34b2c4fa8c4"
         imagePullPolicy: IfNotPresent
         command:
         - cilium-operator-generic
@@ -1815,6 +1815,8 @@ spec:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
         - key: node-role.kubernetes.io/master
+          operator: Exists
+        - key: node-role.kubernetes.io/etcd
           operator: Exists
         - key: node.kubernetes.io/not-ready
           operator: Exists
