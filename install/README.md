@@ -1,12 +1,12 @@
 ## Install Talos Linux on VMware vSphere
 
-https://docs.siderolabs.com/talos/v1.14/getting-started/getting-started
+https://docs.siderolabs.com/talos/v1.15/getting-started/getting-started
 
-https://docs.siderolabs.com/talos/v1.14/platform-specific-installations/virtualized-platforms/vmware
+https://docs.siderolabs.com/talos/v1.15/platform-specific-installations/virtualized-platforms/vmware
 
 ### Install `talosctl`
 
-Install `talosctl` on macOS or Linux via Homebrew (see the [talosctl installation guide](https://docs.siderolabs.com/talos/v1.14/getting-started/talosctl) for other platforms):
+Install `talosctl` on macOS or Linux via Homebrew (see the [talosctl installation guide](https://docs.siderolabs.com/talos/v1.15/getting-started/talosctl) for other platforms):
 
 ```shell
 brew tap siderolabs/tap
@@ -35,10 +35,10 @@ Or [install `kubectl` using native package management](https://kubernetes.io/doc
 sudo apt-get update
 sudo apt-get install -y apt-transport-https ca-certificates curl gnupg
 
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.38/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 sudo chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
-echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.38/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 sudo chmod 644 /etc/apt/sources.list.d/kubernetes.list
 
 sudo apt-get update
@@ -64,22 +64,9 @@ Install `govc` cli to `/usr/local/bin/`. https://github.com/vmware/govmomi/tree/
 curl -L -o - "https://github.com/vmware/govmomi/releases/latest/download/govc_$(uname -s)_$(uname -m).tar.gz" | tar -C /usr/local/bin -xvzf - govc
 ```
 
-First, download `cp.patch.yaml` to your local machine and edit the VIP to match your chosen IP. You can do this by issuing:
+Create a file named `cp.patch.yaml` using the configuration below. Replace the example addresses with addresses for your network.
 
-```shell
-curl -fsSLO https://raw.githubusercontent.com/siderolabs/docs/main/static/talos/v1.14/vmware/cp.patch.yaml
-```
-
-The downloaded `cp.patch.yaml` looks like this:
-
-```yaml
-apiVersion: v1alpha1
-kind: Layer2VIPConfig
-name: <VIP>
-link: eth0
-```
-
-Set a static IP for control plane VM `cp-1`, set a custom hostname, replace `<VIP>` with IP address `10.1.1.10`, and configure `cp.patch.yaml` to [deploy Cilium](https://docs.siderolabs.com/kubernetes-guides/cni/deploying-cilium) without `kube-proxy`.
+This patch sets a static IP and hostname for `cp-1`, configures the VIP at `10.1.1.10`, and prepares the cluster to [deploy Cilium](https://docs.siderolabs.com/kubernetes-guides/cni/deploying-cilium) without `kube-proxy`.
 
 > [!NOTE]
 >
@@ -254,12 +241,12 @@ worker-3.yaml is valid for cloud mode
 
 ### Scripted Install
 
-https://docs.siderolabs.com/talos/v1.14/platform-specific-installations/virtualized-platforms/vmware#scripted-install
+https://docs.siderolabs.com/talos/v1.15/platform-specific-installations/virtualized-platforms/vmware#scripted-install
 
-Download `vmware.sh`:
+Download the v1.14 VMware helper script, which this example adapts for v1.15. Review the script before running it:
 
 ```shell
-curl -fsSL "https://raw.githubusercontent.com/siderolabs/docs/main/static/talos/v1.14/vmware/vmware.sh" | sed s/latest/v1.14.7/ > vmware.sh
+curl -fsSLo vmware.sh "https://raw.githubusercontent.com/siderolabs/docs/main/static/talos/v1.14/vmware/vmware.sh"
 
 chmod +x vmware.sh
 ```
@@ -291,7 +278,7 @@ export GOVC_DATASTORE='datastore1'
 export GOVC_NETWORK='LANSeg - 10.1.0.0'
 
 CLUSTER_NAME=${CLUSTER_NAME:=k8s}
-TALOS_VERSION=${TALOS_VERSION:=v1.14.7}
+TALOS_VERSION=${TALOS_VERSION:=v1.15.0}
 # OVA_PATH=${OVA_PATH:="https://factory.talos.dev/image/903b2da78f99adef03cbbd4df6714563823f63218508800751560d3bc3557e40/${TALOS_VERSION}/vmware-amd64.ova"}
 # OVA with vmtoolsd-guest-agent, iscsi-tools and nfs-utils extension from Image Factory
 OVA_PATH=${OVA_PATH:="https://factory.talos.dev/image/80966aaec211a8562cd422cdfb2fb67644db9f135e5bf5f26017eefe71391b67/${TALOS_VERSION}/vmware-amd64.ova"}
@@ -425,7 +412,7 @@ export GOVC_DATASTORE='datastore1'
 export GOVC_NETWORK='LANSeg - 10.1.0.0'
 ```
 
-Replace the NIC type `vmxnet3` with `e1000e` on all nodes.
+For this Cilium installation, keep the `vmxnet3` NICs. If using Flannel instead, one option is to replace `vmxnet3` with `e1000e` on all nodes, as shown below. Changing NICs on running VMs interrupts networking; schedule a maintenance window and follow your vSphere procedures.
 
 ```
 source .env
@@ -510,11 +497,7 @@ talosctl --talosconfig talosconfig bootstrap -e 10.1.1.11 -n 10.1.1.11
 >
 > You only need to bootstrap **ONCE**.
 
-Once `STAGE: v Running` appears under `SIDEROLINK n/a`, you should be able to ping `<VIP>`.
-
-> [!NOTE]
->
-> `STAGE: v Running` may not appear without reboot the node.
+The VIP should become reachable after the control plane networking is configured. Because Flannel is disabled, nodes remain `NotReady` until Cilium is installed below; Talos may report that the node is not ready during bootstrap.
 
 ![cp1-node-details](./README.assets/cp1-node-details.webp) 
 
@@ -533,57 +516,9 @@ mkdir -p ~/.kube
 cp -f ./kubeconfig ~/.kube/config
 
 kubectl get nodes -o wide
-NAME       STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE          KERNEL-VERSION   CONTAINER-RUNTIME
-cp-1       Ready    control-plane   210d   v1.37.1   10.1.1.11     <none>        Talos (v1.14.7)   6.18.24-talos    containerd://2.1.7
-cp-2       Ready    control-plane   210d   v1.37.1   10.1.1.12     <none>        Talos (v1.14.7)   6.18.24-talos    containerd://2.1.7
-cp-3       Ready    control-plane   210d   v1.37.1   10.1.1.13     <none>        Talos (v1.14.7)   6.18.24-talos    containerd://2.1.7
-worker-1   Ready    worker          210d   v1.37.1   10.1.1.21     <none>        Talos (v1.14.7)   6.18.24-talos    containerd://2.1.7
-worker-2   Ready    worker          210d   v1.37.1   10.1.1.22     <none>        Talos (v1.14.7)   6.18.24-talos    containerd://2.1.7
-worker-3   Ready    worker          210d   v1.37.1   10.1.1.23     <none>        Talos (v1.14.7)   6.18.24-talos    containerd://2.1.7
 ```
 
-#### Label the Worker Nodes
-
-```
-kubectl label nodes worker-1 node-role.kubernetes.io/worker=worker
-kubectl label nodes worker-2 node-role.kubernetes.io/worker=worker
-kubectl label nodes worker-3 node-role.kubernetes.io/worker=worker
-
-kubectl get nodes
-NAME       STATUS   ROLES           AGE    VERSION
-cp-1       Ready    control-plane   210d   v1.37.1
-cp-2       Ready    control-plane   210d   v1.37.1
-cp-3       Ready    control-plane   210d   v1.37.1
-worker-1   Ready    worker          210d   v1.37.1
-worker-2   Ready    worker          210d   v1.37.1
-worker-3   Ready    worker          210d   v1.37.1
-```
-
-#### Check Node Extensions
-
-```
-talosctl get extensions --nodes 10.1.1.23
-NODE      NAMESPACE TYPE            ID VERSION NAME                  VERSION
-10.1.1.23 runtime   ExtensionStatus 0  1       iscsi-tools           v0.2.0
-10.1.1.23 runtime   ExtensionStatus 1  1       nfs-utils             v0.1.1
-10.1.1.23 runtime   ExtensionStatus 2  1       vmtoolsd-guest-agent  v1.5.0
-10.1.1.23 runtime   ExtensionStatus 3  1       schematic             80966aaec211a8562cd422cdfb2fb67644db9f135e5bf5f26017eefe71391b67
-
-talosctl service ext-iscsid --nodes 10.1.1.22
-NODE     10.1.1.22
-ID       ext-iscsid
-STATE    Running
-HEALTH   ?
-EVENTS   [Running]: Started task ext-iscsid (PID 2994) for container ext-iscsid (11m56s ago)
-         [Preparing]: Creating service runner (11m56s ago)
-         [Preparing]: Running pre state (11m56s ago)
-         [Waiting]: Waiting for service "cri" to be "up" (11m56s ago)
-         [Waiting]: Waiting for service "cri" to be registered (11m57s ago)
-         [Waiting]: Waiting for service "cri" to be registered, network (12m1s ago)
-         [Waiting]: Waiting for service "containerd" to be "up", service "cri" to be registered, network (12m2s ago)
-         [Waiting]: Waiting for service "containerd" to be "up", service "cri" to be "up", network, file "/etc/iscsi/initiatorname.iscsi" to exist (12m3s ago)
-         [Starting]: Starting service (12m3s ago)
-```
+Nodes may show `NotReady` until Cilium is installed.
 
 #### Deploying Cilium CNI - Helm manifests install
 
@@ -621,26 +556,69 @@ kubectl apply -f cilium.yaml
 kubectl get pods -n kube-system
 ```
 
+#### Label the Worker Nodes
+
+```
+kubectl label nodes worker-1 node-role.kubernetes.io/worker=worker
+kubectl label nodes worker-2 node-role.kubernetes.io/worker=worker
+kubectl label nodes worker-3 node-role.kubernetes.io/worker=worker
+
+kubectl get nodes
+```
+
+#### Check Node Extensions
+
+```
+talosctl get extensions --nodes 10.1.1.23
+NODE      NAMESPACE TYPE            ID VERSION NAME                  VERSION
+10.1.1.23 runtime   ExtensionStatus 0  1       iscsi-tools           v0.2.0
+10.1.1.23 runtime   ExtensionStatus 1  1       nfs-utils             v0.1.1
+10.1.1.23 runtime   ExtensionStatus 2  1       vmtoolsd-guest-agent  v1.5.0
+10.1.1.23 runtime   ExtensionStatus 3  1       schematic             80966aaec211a8562cd422cdfb2fb67644db9f135e5bf5f26017eefe71391b67
+
+talosctl service ext-iscsid --nodes 10.1.1.22
+NODE     10.1.1.22
+ID       ext-iscsid
+STATE    Running
+HEALTH   ?
+EVENTS   [Running]: Started task ext-iscsid (PID 2994) for container ext-iscsid (11m56s ago)
+         [Preparing]: Creating service runner (11m56s ago)
+         [Preparing]: Running pre state (11m56s ago)
+         [Waiting]: Waiting for service "cri" to be "up" (11m56s ago)
+         [Waiting]: Waiting for service "cri" to be registered (11m57s ago)
+         [Waiting]: Waiting for service "cri" to be registered, network (12m1s ago)
+         [Waiting]: Waiting for service "containerd" to be "up", service "cri" to be registered, network (12m2s ago)
+         [Waiting]: Waiting for service "containerd" to be "up", service "cri" to be "up", network, file "/etc/iscsi/initiatorname.iscsi" to exist (12m3s ago)
+         [Starting]: Starting service (12m3s ago)
+```
+
 #### Upgrading Talos Linux
 
-https://docs.siderolabs.com/talos/v1.14/configure-your-talos-cluster/lifecycle-management/upgrading-talos
+https://docs.siderolabs.com/talos/v1.15/configure-your-talos-cluster/lifecycle-management/upgrading-talos
 
-To upgrade a Talos node, specify the node’s IP address and the installer container image for the version of Talos to upgrade to.
+Use `talosctl` v1.15 to upgrade nodes running Talos v1.14 or later. It automatically detects each node's Image Factory host, schematic, platform, and Secure Boot setting, preserving its system extensions. Upgrade through adjacent minor versions, using the latest patch release of each intermediate version. Upgrading Talos does not upgrade Kubernetes.
 
-> [!IMPORTANT]
->
-> Starting with Talos v1.14, `ghcr.io/siderolabs/installer` is no longer published. Installer images are served by [Image Factory](https://docs.siderolabs.com/talos/v1.14/learn-more/image-factory) as `factory.talos.dev/metal-installer/<schematic-id>:<version>`. Use your node's schematic ID (which carries its system extensions), or `376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba` for a machine without customizations. The `--image` flag can be omitted only when upgrading a node without system extensions to the version matching `talosctl`.
+Before upgrading, review all applicable checks in the [v1.15 upgrade guide](https://docs.siderolabs.com/talos/v1.15/configure-your-talos-cluster/lifecycle-management/upgrading-talos). In particular:
 
-For instance, if your Talos node has the IP address `10.1.1.21` and uses the schematic ID from this guide (`vmtoolsd-guest-agent`, `iscsi-tools`, `nfs-utils`), upgrade it with:
+- Migrate any `multipathd` `ExtensionServiceConfig` to an `EtcFileConfig` for `/etc/multipath.conf` before upgrading a node that uses `multipath-tools`.
+- Check custom kube-apiserver webhook configuration for settings rejected by v1.15.
+- Check `talosctl get volumestatus --nodes <node-ip>`: `STATE`, `EPHEMERAL`, and TPM-encrypted volumes must become ready before the container runtime and kubelet can start.
+- On an existing cluster, enable `.machine.features.trustdCheckExtKeyUsage` on workers only after all control planes run v1.15; otherwise workers cannot refresh their Talos API certificates.
+
+For example, upgrade the worker at `10.1.1.21` while preserving its existing schematic:
+
+```shell
+talosctl upgrade --nodes 10.1.1.21 --talos-version 1.15.0
+```
+
+Alternatively, select an exact installer image. For the schematic used in this guide:
 
 ```shell
 talosctl upgrade --nodes 10.1.1.21 \
-  --image factory.talos.dev/metal-installer/80966aaec211a8562cd422cdfb2fb67644db9f135e5bf5f26017eefe71391b67:v1.14.7
+  --image factory.talos.dev/metal-installer/80966aaec211a8562cd422cdfb2fb67644db9f135e5bf5f26017eefe71391b67:v1.15.0
 ```
 
-> [!WARNING]
->
-> If your cluster uses the `multipath-tools` system extension (not included in this guide's default schematic), migrate `ExtensionServiceConfig` (`multipathd`) to `EtcFileConfig` (`multipath.conf`) **before** upgrading to v1.14.7, as described in the [Upgrading Talos Linux](https://docs.siderolabs.com/talos/v1.14/configure-your-talos-cluster/lifecycle-management/upgrading-talos#before-upgrade-to-v1147) guide.
+`--image` cannot be combined with `--talos-version` or `--schematic-id`. It is required when upgrading a node running a Talos version earlier than v1.14. Use the node's actual schematic and follow the supported upgrade path.
 
 #### Upgrading a Talos Node by Recreating It
 

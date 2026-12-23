@@ -162,21 +162,32 @@ def release_for_version(version: str) -> dict[str, object]:
 
 
 def kubernetes_version(release: dict[str, object]) -> str:
-    """Extract the kube-apiserver image version from Talos release notes."""
+    """Extract the Kubernetes version from Talos release notes."""
     body = release.get("body")
     if not isinstance(body, str):
         raise DeploymentError("Talos release information has no release notes")
 
     match = re.search(r"registry\.k8s\.io/kube-apiserver:(v\d+\.\d+\.\d+)", body)
-    if match is None:
-        raise DeploymentError("could not find the Kubernetes kube-apiserver image in Talos release notes")
-    return match.group(1)
+    if match is not None:
+        return match.group(1)
+
+    match = re.search(r"^\s*Kubernetes:\s*v?(\d+\.\d+\.\d+)\b", body, re.MULTILINE)
+    if match is not None:
+        return f"v{match.group(1)}"
+
+    raise DeploymentError("could not find the Kubernetes version in Talos release notes")
 
 
 def sync_kubernetes_versions(version: str) -> None:
     """Update Kubernetes component image tags in all machine configurations."""
-    config_paths = sorted(Path.cwd().glob("controlplane*.yaml"))
-    config_paths.extend(sorted(Path.cwd().glob("worker*.yaml")))
+    config_paths = [
+        path
+        for path in (
+            *sorted(Path.cwd().glob("controlplane*.yaml")),
+            *sorted(Path.cwd().glob("worker*.yaml")),
+        )
+        if not path.name.endswith("-example.yaml")
+    ]
     if not config_paths:
         raise DeploymentError("no controlplane*.yaml or worker*.yaml files were found")
 
